@@ -2,25 +2,345 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================================
+   ANKAFORGE — GLOBAL STILLER
+   Apple x Cyberpunk Deep Dark Mode
+   ============================================================================ */
+
+/* ─── FORCED DARK MODE ─────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #09090b;
+  --foreground: #d4d4d8;
+  --neon-violet: #7c3aed;
+  --neon-indigo: #6366f1;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ─── TEMEL BODY ───────────────────────────────────────────────────────── */
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* MobileBottomBar boşluğu — içerik bottom bar'ın altında kalmasın */
+main {
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 768px) {
+  main {
+    padding-bottom: 0;
+  }
+}
+
+/* ─── SCROLLBAR STİLLENDİRME (Premium hissi) ──────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.5);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.3) transparent;
+}
+
+/* ─── SELEKSİYON RENGİ ────────────────────────────────────────────────── */
+::selection {
+  background: rgba(124, 58, 237, 0.4);
+  color: #ffffff;
+}
+
+/* ============================================================================
+   NEON ARKA PLAN PARLAMALARI (Ambient Glow Orbs)
+   Sayfanın arkasında süzülen, canlı his veren neon ışıklar
+   ============================================================================ */
+
+@layer components {
+  /* Ana sayfa arka plan parlamaları konteyneri */
+  .ambient-glow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Tek bir neon parlama noktası */
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+  }
+
+  .glow-orb--violet {
+    background: radial-gradient(circle, var(--neon-violet), transparent 70%);
+  }
+
+  .glow-orb--indigo {
+    background: radial-gradient(circle, var(--neon-indigo), transparent 70%);
+  }
+
+  .glow-orb--ember {
+    background: radial-gradient(circle, #ef4444, transparent 70%);
+  }
+
+  /* ─── GLASSMORPHISM KART ──────────────────────────────────────────────── */
+  .glass-card {
+    background: rgba(24, 24, 27, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 1rem;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  /* ─── NEON BUTON (Ana CTA) ────────────────────────────────────────────── */
+  .btn-neon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--neon-violet), var(--neon-indigo));
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 0.875rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-neon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-neon:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 30px rgba(124, 58, 237, 0.4),
+      0 0 80px rgba(124, 58, 237, 0.15),
+      0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .btn-neon:hover::before {
+    opacity: 1;
+  }
+
+  .btn-neon:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow:
+      0 0 15px rgba(124, 58, 237, 0.3),
+      0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ─── GHOST BUTON (İkincil aksiyon) ──────────────────────────────────── */
+  .btn-ghost {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2rem;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.7);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.875rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-ghost:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ============================================================================
+   HERO SECTION — DÖNÜŞÜM ANİMASYONU
+   Sıradan fotoğrafın cyberpunk sanat eserine dönüşüm illüzyonu
+   ============================================================================ */
+
+@layer components {
+  /* Morphing konteyner */
+  .morph-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+  }
+
+  /* Orijinal görsel (solma efektiyle kaybolur) */
+  .morph-before {
+    position: absolute;
+    inset: 0;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    animation: morph-fade-out 6s ease-in-out infinite;
+  }
+
+  /* AI dönüşüm görseli (belirerek gelir) */
+  .morph-after {
+    position: absolute;
+    inset: 0;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    animation: morph-fade-in 6s ease-in-out infinite;
+  }
+
+  /* Dönüşüm anındaki parlama efekti */
+  .morph-flash {
+    position: absolute;
+    inset: -20%;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--neon-violet), transparent 60%);
+    filter: blur(40px);
+    opacity: 0;
+    animation: morph-flash-pulse 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Grid pattern overlay — cyberpunk hissi */
+  .cyber-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124, 58, 237, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 58, 237, 0.07) 1px, transparent 1px);
+    background-size: 30px 30px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    animation: cyber-grid-reveal 6s ease-in-out infinite;
+  }
+}
+
+/* Morphing Keyframes */
+@keyframes morph-fade-out {
+  0%,
+  35% {
+    opacity: 1;
+    filter: saturate(1) brightness(1);
+  }
+  45%,
+  90% {
+    opacity: 0;
+    filter: saturate(0) brightness(1.5);
+  }
+  100% {
+    opacity: 1;
+    filter: saturate(1) brightness(1);
+  }
+}
+
+@keyframes morph-fade-in {
+  0%,
+  35% {
+    opacity: 0;
+    filter: saturate(0.5) brightness(0.8);
+  }
+  50%,
+  85% {
+    opacity: 1;
+    filter: saturate(1.2) brightness(1);
+  }
+  95%,
+  100% {
+    opacity: 0;
+    filter: saturate(0.5) brightness(0.8);
+  }
+}
+
+@keyframes morph-flash-pulse {
+  0%,
+  30% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+  55%,
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes cyber-grid-reveal {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  50%,
+  82% {
+    opacity: 1;
+  }
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ============================================================================
+   SHIMMER / SKELETON LOADER ANİMASYONU
+   Pipeline bekleme ekranları için
+   ============================================================================ */
+
 @layer utilities {
+  .shimmer-bg {
+    background: linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.03) 40%,
+      rgba(124, 58, 237, 0.08) 50%,
+      rgba(255, 255, 255, 0.03) 60%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
